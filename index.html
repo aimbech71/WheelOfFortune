@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vibe Wheel — JSON/YAML Configurable</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <!-- YAML parser -->
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>🎡 Vibe Wheel</h1>
+      <p>Paste JSON or YAML, or upload a file. Click <em>Load Config</em>, then <em>Spin</em>.</p>
+    </header>
+
+    <section class="controls">
+      <div class="config-box">
+        <div class="config-actions">
+          <button id="loadConfigBtn">Load Config</button>
+          <button id="exportConfigBtn" title="Download current config">Export</button>
+          <label class="file">
+            <input type="file" id="fileInput" accept=".json,.yaml,.yml,.txt"/>
+            <span>Upload…</span>
+          </label>
+        </div>
+        <textarea id="configInput" spellcheck="false"></textarea>
+      </div>
+
+      <div class="options">
+        <label>
+          <input type="checkbox" id="removeWinnerChk"/>
+          Remove selected after spin
+        </label>
+        <label>
+          <input type="checkbox" id="confettiChk" checked/>
+          Confetti
+        </label>
+        <button id="spinBtn">Spin</button>
+        <div id="result" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="stage">
+      <div class="canvas-wrap">
+        <canvas id="wheel" width="600" height="600"></canvas>
+        <div class="pointer">▼</div>
+      </div>
+    </section>
+
+    <footer>
+      <small>
+        Tip: Items support optional <code>weight</code> (probability) and <code>color</code>.
+      </small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
